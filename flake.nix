@@ -23,6 +23,7 @@
           erlang_28
           dev.packages.${system}.default
           vscodium-fhs
+          deno
         ];
 
         shellHook = "";

@@ -7,11 +7,6 @@ pub fn main() -> Nil {
   gleeunit.main()
 }
 
-// gleeunit test functions end in `_test`
-pub fn hello_world_test() {
-  1 |> should.equal(1)
-}
-
 pub fn can_build_a_chain_test() {
   let subject = chain.Empty
   let result = subject |> chain.add("fish")
@@ -61,21 +56,15 @@ pub fn drains_correctly_after_build_test() {
   let subject =
     chain.Empty
     |> chain.add("fish")
-    |> result.map(fn(x) { x |> chain.add("top") })
-    |> result.flatten
+    |> result.then(fn(x) { x |> chain.add("top") })
+    |> result.unwrap(chain.Empty)
 
-  case subject {
-    Ok(s) -> {
-      let built = s |> chain.build()
-      let #(top, rest) =
-        { built |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
-      top |> should.equal("top")
-      let #(next, rest) =
-        { rest |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
-      next |> should.equal("fish")
-      rest |> should.equal(chain.Empty)
-    }
-    Error(_) -> should.fail()
-  }
-  // result |> should.equal(chain.Consuming("fish", chain.Empty))
+  let built = subject |> chain.build()
+  let #(top, rest) =
+    { built |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
+  top |> should.equal("top")
+  let #(next, rest) =
+    { rest |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
+  next |> should.equal("fish")
+  rest |> should.equal(chain.Empty)
 }

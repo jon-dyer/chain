@@ -1,5 +1,6 @@
 commands:
   run: gleam run
   check: 
+    - gleam check
     - gleam test
     - gleam format --check 
