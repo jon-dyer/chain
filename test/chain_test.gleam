@@ -22,3 +22,9 @@ pub fn can_pop_a_consuming_test() {
   let result = chain.pop(subject)
   result |> should.equal(Ok(#("fish", chain.Empty)))
 }
+
+pub fn cannot_pop_empty_test() {
+  let subject = chain.Empty
+  let result = chain.pop(subject)
+  result |> should.equal(Error(chain.PopEmpty))
+}
