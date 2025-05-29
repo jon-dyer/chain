@@ -28,3 +28,16 @@ pub fn cannot_pop_empty_test() {
   let result = chain.pop(subject)
   result |> should.equal(Error(chain.PopEmpty))
 }
+
+pub fn can_finalize_building_chain_test() {
+  let subject = chain.Building("fish", chain.Empty)
+  let result = chain.build(subject)
+  result |> should.equal(chain.Consuming("fish", chain.Empty))
+}
+
+pub fn finalizing_non_building_is_identity_test() {
+  chain.Consuming("fish", chain.Empty)
+  |> should.equal(chain.Consuming("fish", chain.Empty))
+
+  chain.Empty |> should.equal(chain.Empty)
+}

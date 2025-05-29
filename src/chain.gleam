@@ -21,6 +21,13 @@ pub fn add(chain: Chain(a), item: a) -> Result(Chain(a), ChainError) {
   }
 }
 
+pub fn build(chain: Chain(a)) -> Chain(a) {
+  case chain {
+    Building(a, rest) -> Consuming(a, rest)
+    a -> a
+  }
+}
+
 pub fn pop(chain: Chain(a)) -> Result(#(a, Chain(a)), ChainError) {
   case chain {
     Empty -> Error(PopEmpty)
