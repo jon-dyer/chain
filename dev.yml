@@ -1,0 +1,3 @@
+commands:
+  run: gleam run
+  check: gleam test
