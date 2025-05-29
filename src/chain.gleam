@@ -40,7 +40,9 @@ pub fn pop(chain: Chain(a)) -> Result(#(a, Chain(a)), ChainError) {
   case chain {
     Empty -> Error(PopEmpty)
     Consuming(head, Empty) -> Ok(#(head, Empty))
-    Consuming(head, rest) -> Ok(#(head, rest))
+    Consuming(head, Building(next, rest)) -> Ok(#(head, Consuming(next, rest)))
+    Consuming(_, Consuming(_, _)) ->
+      panic as "consuming was already nested, eek. not an actual problem aside from inconsistency, and may mean extra work converting is being done."
     Building(_, _) -> Error(PopBuilding)
   }
 }
