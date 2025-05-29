@@ -28,6 +28,14 @@ pub fn build(chain: Chain(a)) -> Chain(a) {
   }
 }
 
+pub fn head(chain: Chain(a)) -> Result(a, ChainError) {
+  case chain {
+    Empty -> Error(PopEmpty)
+    Consuming(head, _) -> Ok(head)
+    Building(head, _) -> Ok(head)
+  }
+}
+
 pub fn pop(chain: Chain(a)) -> Result(#(a, Chain(a)), ChainError) {
   case chain {
     Empty -> Error(PopEmpty)

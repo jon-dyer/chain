@@ -1,4 +1,5 @@
 import chain
+import gleam/result
 import gleeunit
 import gleeunit/should
 
@@ -41,3 +42,29 @@ pub fn finalizing_non_building_is_identity_test() {
 
   chain.Empty |> should.equal(chain.Empty)
 }
+
+pub fn empty_head_test() {
+  chain.head(chain.Empty) |> should.be_error
+}
+
+pub fn can_inspect_building_head_test() {
+  let subject = chain.Building("top", chain.Empty)
+  chain.head(subject) |> should.equal(Ok("top"))
+}
+
+pub fn can_inspect_consuming_head_test() {
+  let subject = chain.Consuming("top", chain.Empty)
+  chain.head(subject) |> should.equal(Ok("top"))
+}
+// pub fn drains_correctly_after_build_test() {
+// let subject =
+// chain.Empty
+// |> chain.add("fish")
+// |> result.map(fn(x) { x |> chain.add("top") })
+// |> result.flatten
+// case subject {
+// Ok(s) -> s |>should.equal(#("top", ))
+// Error
+// }
+// result |> should.equal(chain.Consuming("fish", chain.Empty))
+// }
