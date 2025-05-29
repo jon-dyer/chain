@@ -1,6 +1,6 @@
+import chain
 import gleeunit
 import gleeunit/should
-import chain
 
 pub fn main() -> Nil {
   gleeunit.main()
@@ -13,6 +13,12 @@ pub fn hello_world_test() {
 
 pub fn can_build_a_chain_test() {
   let subject = chain.Empty
-  let result = chain.add(subject, "fish")
+  let result = subject |> chain.add("fish")
   result |> should.equal(Ok(chain.Building(["fish"])))
+}
+
+pub fn can_pop_a_consuming_test() {
+  let subject = chain.Consuming(["fish"])
+  let result = chain.pop(subject)
+  result |> should.equal(Ok(#("fish", chain.Empty)))
 }

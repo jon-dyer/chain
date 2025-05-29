@@ -22,6 +22,7 @@
           gleam
           erlang_28
           dev.packages.${system}.default
+          vscodium-fhs
         ];
 
         shellHook = "";

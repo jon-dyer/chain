@@ -9,14 +9,27 @@ pub type Chain(a) {
 }
 
 pub type ChainError {
-  CannotAddToConsuming
+  AddingToDrain
+  PopEmpty
+  PopBuilding
+  RefactorMe
 }
 
-pub fn add(chain: Chain(a), item: a) -> Result(Chain(a), ChainError) { 
+pub fn add(chain: Chain(a), item: a) -> Result(Chain(a), ChainError) {
   case chain {
     Empty -> Ok(Building([item]))
-    Building(b) ->  Ok(Building(list.prepend(b,item)))
-    Consuming(_) -> Error(CannotAddToConsuming)
+    Building(b) -> Ok(Building(b |> list.prepend(item)))
+    Consuming(_) -> Error(AddingToDrain)
+  }
+}
+
+pub fn pop(chain: Chain(a)) -> Result(#(a, Chain(a)), ChainError) {
+  case chain {
+    Empty -> Error(PopEmpty)
+    Consuming([val]) -> Ok(#(val, Empty))
+    Consuming([head, ..rest]) -> Ok(#(head, Consuming(rest)))
+    Consuming([]) -> Error(RefactorMe)
+    Building(_) -> Error(PopBuilding)
   }
 }
 
