@@ -14,11 +14,11 @@ pub fn hello_world_test() {
 pub fn can_build_a_chain_test() {
   let subject = chain.Empty
   let result = subject |> chain.add("fish")
-  result |> should.equal(Ok(chain.Building(["fish"])))
+  result |> should.equal(Ok(chain.Building("fish", chain.Empty)))
 }
 
 pub fn can_pop_a_consuming_test() {
-  let subject = chain.Consuming(["fish"])
+  let subject = chain.Consuming("fish", chain.Empty)
   let result = chain.pop(subject)
   result |> should.equal(Ok(#("fish", chain.Empty)))
 }

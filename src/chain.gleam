@@ -1,10 +1,8 @@
 import gleam/io
-import gleam/list
 
 pub type Chain(a) {
-  // todo - don't use list internally
-  Building(List(a))
-  Consuming(List(a))
+  Building(a, Chain(a))
+  Consuming(a, Chain(a))
   Empty
 }
 
@@ -17,19 +15,18 @@ pub type ChainError {
 
 pub fn add(chain: Chain(a), item: a) -> Result(Chain(a), ChainError) {
   case chain {
-    Empty -> Ok(Building([item]))
-    Building(b) -> Ok(Building(b |> list.prepend(item)))
-    Consuming(_) -> Error(AddingToDrain)
+    Empty -> Ok(Building(item, Empty))
+    Building(_, _) -> Ok(Building(item, chain))
+    Consuming(_, _) -> Error(AddingToDrain)
   }
 }
 
 pub fn pop(chain: Chain(a)) -> Result(#(a, Chain(a)), ChainError) {
   case chain {
     Empty -> Error(PopEmpty)
-    Consuming([val]) -> Ok(#(val, Empty))
-    Consuming([head, ..rest]) -> Ok(#(head, Consuming(rest)))
-    Consuming([]) -> Error(RefactorMe)
-    Building(_) -> Error(PopBuilding)
+    Consuming(head, Empty) -> Ok(#(head, Empty))
+    Consuming(head, rest) -> Ok(#(head, rest))
+    Building(_, _) -> Error(PopBuilding)
   }
 }
 
