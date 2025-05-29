@@ -56,15 +56,26 @@ pub fn can_inspect_consuming_head_test() {
   let subject = chain.Consuming("top", chain.Empty)
   chain.head(subject) |> should.equal(Ok("top"))
 }
-// pub fn drains_correctly_after_build_test() {
-// let subject =
-// chain.Empty
-// |> chain.add("fish")
-// |> result.map(fn(x) { x |> chain.add("top") })
-// |> result.flatten
-// case subject {
-// Ok(s) -> s |>should.equal(#("top", ))
-// Error
-// }
-// result |> should.equal(chain.Consuming("fish", chain.Empty))
-// }
+
+pub fn drains_correctly_after_build_test() {
+  let subject =
+    chain.Empty
+    |> chain.add("fish")
+    |> result.map(fn(x) { x |> chain.add("top") })
+    |> result.flatten
+
+  case subject {
+    Ok(s) -> {
+      let built = s |> chain.build()
+      let #(top, rest) =
+        { built |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
+      top |> should.equal("top")
+      let #(next, rest) =
+        { rest |> chain.pop() } |> result.unwrap(#("fail", chain.Empty))
+      next |> should.equal("fish")
+      rest |> should.equal(chain.Empty)
+    }
+    Error(_) -> should.fail()
+  }
+  // result |> should.equal(chain.Consuming("fish", chain.Empty))
+}
