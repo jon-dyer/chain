@@ -1,4 +1,5 @@
 commands:
+  build: gleam build
   run: gleam run
   check: 
     - gleam check
